@@ -24,9 +24,9 @@ fi
 FE="$LANG_ROOT/compiler/macos_arm64/kcc-arm64"
 HOST="$LANG_ROOT/compiler/macos_arm64/macho_host"
 APP_NAME="krypton-vault"
-IR_FILE="/tmp/krypton-vault.kir"
-BIN_FILE="/tmp/krypton-vault.bin"
 OVERLAY="$(mktemp -d /tmp/krypton-vault-root.XXXXXX)"
+IR_FILE="$OVERLAY/vault.kir"
+BIN_FILE="$OVERLAY/vault.bin"
 
 cleanup() {
   rm -rf "$OVERLAY"

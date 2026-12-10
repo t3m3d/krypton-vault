@@ -37,6 +37,25 @@ open dist/krypton-vault.app
 The build wrapper overlays the Vault-specific module and headers on top of the
 Krypton language installation, so the two repositories stay separate.
 
+## Build the Kryptos Linux AArch64 preview
+
+On AArch64 Linux, use a Krypton toolchain with libobjk, Socam Linux, and SmackUI.
+
+```bash
+KRYPTON_LANG_ROOT=/path/to/krypton scripts/build-linux.sh
+dist/krypton-vault-linux-aarch64 --smoke
+dist/krypton-vault-linux-aarch64
+```
+
+The preview shares the macOS item model and uses the same category, item list,
+and detail layout. It displays a synthetic note. Linux credential entry and
+encrypted storage are pending. Use a working Wayland session for the window.
+
+The AArch64 tools at Krypton revision `640c2f12` pass the model smoke but its
+Socam registry handshake sends a callback ID before allocating earlier IDs.
+A strict compositor can reject that handshake. Use a toolchain with the
+Socam object ID ordering fix for GUI testing.
+
 ## Verify locally
 
 ```bash
